@@ -1,3 +1,4 @@
+import { test } from '@playwright/test';
 import { type Page, type Locator } from '@playwright/test';
 
 export class CartPage {
@@ -16,19 +17,27 @@ export class CartPage {
   }
 
   async getCartItemNames(): Promise<string[]> {
-    return await this.page.locator('[data-test="inventory-item-name"]').allInnerTexts();
+    return await test.step('Get cart item names', async () => {
+      return await this.page.locator('[data-test="inventory-item-name"]').allInnerTexts();
+    });
   }
 
   async removeItem(itemName: string) {
-    const item = this.cartItems.filter({ hasText: itemName });
-    await item.locator('button').click();
+    await test.step(`Remove "${itemName}" from cart`, async () => {
+      const item = this.cartItems.filter({ hasText: itemName });
+      await item.locator('button').click();
+    });
   }
 
   async continueShopping() {
-    await this.continueShoppingButton.click();
+    await test.step('Click continue shopping', async () => {
+      await this.continueShoppingButton.click();
+    });
   }
 
   async checkout() {
-    await this.checkoutButton.click();
+    await test.step('Click checkout', async () => {
+      await this.checkoutButton.click();
+    });
   }
 }

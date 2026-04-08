@@ -1,3 +1,4 @@
+import { test } from '@playwright/test';
 import { type Page, type Locator } from '@playwright/test';
 
 export class LoginPage {
@@ -16,16 +17,22 @@ export class LoginPage {
   }
 
   async goto() {
-    await this.page.goto('/');
+    await test.step('Navigate to login page', async () => {
+      await this.page.goto('/');
+    });
   }
 
   async login(username: string, password: string) {
-    await this.usernameInput.fill(username);
-    await this.passwordInput.fill(password);
-    await this.loginButton.click();
+    await test.step(`Login with user "${username}"`, async () => {
+      await this.usernameInput.fill(username);
+      await this.passwordInput.fill(password);
+      await this.loginButton.click();
+    });
   }
 
   async getErrorMessage(): Promise<string> {
-    return await this.errorMessage.innerText();
+    return await test.step('Get error message', async () => {
+      return await this.errorMessage.innerText();
+    });
   }
 }

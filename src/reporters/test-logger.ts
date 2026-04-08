@@ -1,4 +1,4 @@
-import type { Reporter, TestCase, TestResult, FullResult, Suite } from '@playwright/test/reporter';
+import type { Reporter, TestCase, TestResult, TestStep, FullResult } from '@playwright/test/reporter';
 
 class TestLogger implements Reporter {
   private timestamp(): string {
@@ -7,6 +7,12 @@ class TestLogger implements Reporter {
 
   onTestBegin(test: TestCase): void {
     console.log(`[${this.timestamp()}] START: "${test.title}" (${test.parent.title})`);
+  }
+
+  onStepBegin(_test: TestCase, _result: TestResult, step: TestStep): void {
+    if (step.category === 'test.step') {
+      console.log(`  [${this.timestamp()}] STEP: ${step.title}`);
+    }
   }
 
   onTestEnd(test: TestCase, result: TestResult): void {

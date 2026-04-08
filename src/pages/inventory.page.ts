@@ -1,3 +1,4 @@
+import { test } from '@playwright/test';
 import { type Page, type Locator } from '@playwright/test';
 
 export class InventoryPage {
@@ -22,38 +23,54 @@ export class InventoryPage {
   }
 
   async addItemToCart(itemName: string) {
-    const item = this.page.locator('[data-test="inventory-item"]').filter({ hasText: itemName });
-    await item.locator('button').click();
+    await test.step(`Add "${itemName}" to cart`, async () => {
+      const item = this.page.locator('[data-test="inventory-item"]').filter({ hasText: itemName });
+      await item.locator('button').click();
+    });
   }
 
   async removeItemFromCart(itemName: string) {
-    const item = this.page.locator('[data-test="inventory-item"]').filter({ hasText: itemName });
-    await item.locator('button').click();
+    await test.step(`Remove "${itemName}" from cart`, async () => {
+      const item = this.page.locator('[data-test="inventory-item"]').filter({ hasText: itemName });
+      await item.locator('button').click();
+    });
   }
 
   async getCartCount(): Promise<string> {
-    return await this.shoppingCartBadge.innerText();
+    return await test.step('Get cart count', async () => {
+      return await this.shoppingCartBadge.innerText();
+    });
   }
 
   async goToCart() {
-    await this.shoppingCartLink.click();
+    await test.step('Navigate to cart', async () => {
+      await this.shoppingCartLink.click();
+    });
   }
 
   async sortBy(option: 'az' | 'za' | 'lohi' | 'hilo') {
-    await this.sortDropdown.selectOption(option);
+    await test.step(`Sort items by "${option}"`, async () => {
+      await this.sortDropdown.selectOption(option);
+    });
   }
 
   async getItemNames(): Promise<string[]> {
-    return await this.page.locator('[data-test="inventory-item-name"]').allInnerTexts();
+    return await test.step('Get item names', async () => {
+      return await this.page.locator('[data-test="inventory-item-name"]').allInnerTexts();
+    });
   }
 
   async getItemPrices(): Promise<number[]> {
-    const priceTexts = await this.page.locator('[data-test="inventory-item-price"]').allInnerTexts();
-    return priceTexts.map(p => parseFloat(p.replace('$', '')));
+    return await test.step('Get item prices', async () => {
+      const priceTexts = await this.page.locator('[data-test="inventory-item-price"]').allInnerTexts();
+      return priceTexts.map(p => parseFloat(p.replace('$', '')));
+    });
   }
 
   async logout() {
-    await this.burgerMenuButton.click();
-    await this.logoutLink.click();
+    await test.step('Logout', async () => {
+      await this.burgerMenuButton.click();
+      await this.logoutLink.click();
+    });
   }
 }

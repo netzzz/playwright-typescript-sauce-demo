@@ -1,3 +1,4 @@
+import { test } from '@playwright/test';
 import { type Page, type Locator } from '@playwright/test';
 
 export class CheckoutPage {
@@ -28,28 +29,40 @@ export class CheckoutPage {
   }
 
   async fillInformation(firstName: string, lastName: string, postalCode: string) {
-    await this.firstNameInput.fill(firstName);
-    await this.lastNameInput.fill(lastName);
-    await this.postalCodeInput.fill(postalCode);
+    await test.step(`Fill checkout info: "${firstName} ${lastName}", zip="${postalCode}"`, async () => {
+      await this.firstNameInput.fill(firstName);
+      await this.lastNameInput.fill(lastName);
+      await this.postalCodeInput.fill(postalCode);
+    });
   }
 
   async continue() {
-    await this.continueButton.click();
+    await test.step('Click continue', async () => {
+      await this.continueButton.click();
+    });
   }
 
   async finish() {
-    await this.finishButton.click();
+    await test.step('Click finish', async () => {
+      await this.finishButton.click();
+    });
   }
 
   async getTotal(): Promise<string> {
-    return await this.summaryTotal.innerText();
+    return await test.step('Get order total', async () => {
+      return await this.summaryTotal.innerText();
+    });
   }
 
   async getCompleteHeader(): Promise<string> {
-    return await this.completeHeader.innerText();
+    return await test.step('Get completion header', async () => {
+      return await this.completeHeader.innerText();
+    });
   }
 
   async backHome() {
-    await this.backHomeButton.click();
+    await test.step('Click back to home', async () => {
+      await this.backHomeButton.click();
+    });
   }
 }

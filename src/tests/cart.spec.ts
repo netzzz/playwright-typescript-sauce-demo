@@ -7,8 +7,12 @@ test.describe('Cart', () => {
     await authenticatedPage.goToCart();
 
     const items = await cartPage.getCartItemNames();
-    expect(items).toContain('Sauce Labs Backpack');
-    expect(items).toContain('Sauce Labs Bike Light');
+    await test.step('Expect cart to contain "Sauce Labs Backpack"', async () => {
+      expect(items).toContain('Sauce Labs Backpack');
+    });
+    await test.step('Expect cart to contain "Sauce Labs Bike Light"', async () => {
+      expect(items).toContain('Sauce Labs Bike Light');
+    });
   });
 
   test('remove item from cart page', async ({ authenticatedPage, cartPage }) => {
@@ -18,20 +22,28 @@ test.describe('Cart', () => {
 
     await cartPage.removeItem('Sauce Labs Backpack');
     const items = await cartPage.getCartItemNames();
-    expect(items).not.toContain('Sauce Labs Backpack');
-    expect(items).toContain('Sauce Labs Bike Light');
+    await test.step('Expect cart to not contain "Sauce Labs Backpack"', async () => {
+      expect(items).not.toContain('Sauce Labs Backpack');
+    });
+    await test.step('Expect cart to contain "Sauce Labs Bike Light"', async () => {
+      expect(items).toContain('Sauce Labs Bike Light');
+    });
   });
 
   test('continue shopping from cart', async ({ authenticatedPage, cartPage, page }) => {
     await authenticatedPage.goToCart();
     await cartPage.continueShopping();
-    await expect(page).toHaveURL(/inventory/);
+    await test.step('Expect URL to contain "inventory"', async () => {
+      await expect(page).toHaveURL(/inventory/);
+    });
   });
 
   test('proceed to checkout', async ({ authenticatedPage, cartPage, page }) => {
     await authenticatedPage.addItemToCart('Sauce Labs Backpack');
     await authenticatedPage.goToCart();
     await cartPage.checkout();
-    await expect(page).toHaveURL(/checkout-step-one/);
+    await test.step('Expect URL to contain "checkout-step-one"', async () => {
+      await expect(page).toHaveURL(/checkout-step-one/);
+    });
   });
 });
