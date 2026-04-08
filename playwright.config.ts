@@ -1,4 +1,7 @@
+/// <reference types="node" />
 import { defineConfig, devices } from '@playwright/test';
+
+const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
 
 export default defineConfig({
   testDir: './src/tests',
@@ -8,7 +11,7 @@ export default defineConfig({
   workers: 1,
   reporter: [
     ['./src/reporters/test-logger.ts'],
-    ['html'],
+    ['html', { outputFolder: `playwright-report/${timestamp}` }],
   ],
   use: {
     baseURL: 'https://www.saucedemo.com',
